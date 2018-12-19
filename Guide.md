@@ -9,15 +9,26 @@ use a simple script include or require the file as you see fit
 The library can be used in a functional way or in an instance based way.
 The instance based approach provides more flexibility and features and is the advised approach.
 
+**Some variables are mandatory in the data argument:**
+Add the key `visitorid` with an appropriate value as Adobe needs this value
+
 ### Functional usage
 
 first define the data
 
-`var data = {mydata:'myvalue',reportserver:'myserver',reportsuite:'mysuite'}; `
+```javascript
+var data = {
+  mydata:'myvalue',
+  reportserver:'myserver',
+  reportsuite:'mysuite'
+};
+```
 
 call the function
 
-`AdobeRequest(data)`
+```javascript
+AdobeRequest(data)
+```
 
 the result would be a fully functional url.
 
@@ -29,52 +40,44 @@ The preferred way to use the library is to create an instance and reuse this ins
 This allows you to specify the settings once and set some persistent data or access other methods to generate only querystrings or the main url.
 
 1. Define the settings
-
-`var options = {`
-
-	`reportserver:’your report server’,`
-
-	`reportnamespace:’your namespace’,`
-
-	`reportorgid:’your code@AdobeOrg’,//keep the casing as defined`
-
-	`reportsuite:’reportsuitetosenddatato’,//the suite`
-
-`};`
-
+```javascript
+var options = {
+	reportserver:’your report server’,
+	reportnamespace:’your namespace’,
+	reportorgid:’your code@AdobeOrg’,//keep the casing as defined
+        reportsuite:’reportsuitetosenddatato’,//the suite
+};
+```
 2. Create your instance
-
-`var request = new AdobeRequest(options);`
+```javascript
+var request = new AdobeRequest(options);
+```
 
 3. Define the data that needs to be send
-
-`var data = {`
-        `visitorid:’12345’,`
-
-	`appid:’myapp 1.1’,`
-
-	`osversion:’Google’,`
-
-	`pagename:’hello intent’,`
-
-	`‘app.intent’:’say hello’,//namespacing can be used as dot delimited string for the key`
-
-	`myapp:{`
-
-	`variable:’value’//namespacing also supports normal object style, use what suits you best`
-
-      `}`
-
-`};`
+```javascript
+var data = {
+        visitorid:'12345',
+	appid:'myapp 1.1',
+	osversion:'Google',
+	pagename:'hello intent',
+	'app.intent':'say hello',//namespacing can be used as dot delimited string for the key
+	myapp:{
+	variable:'value'//namespacing also supports normal object style, use what suits you best
+      }
+};
+```
 
 4. Execute the methods to get the needed result
 
-`request.getUrl(data)`
+```javascript
+request.getUrl(data)
 
-`request.getQuerystringUrl(data)`
+request.getQuerystringUrl(data)
 
-`request.getBaseUrl(data)`
+request.getBaseUrl(data)
 
+request.persist(data) // this will store the data and will be merged with the data of subsequent method calls 
+```
 **_Enjoy!_**
 
 **Disclaimer**
