@@ -6,35 +6,11 @@ use a simple script include or require the file as you see fit
 
 ## Usage
 
-The library can be used in a functional way or in an instance based way.
-The instance based approach provides more flexibility and features and is the advised approach.
+The library can be used in an instance based way.
 
 **Some variables are mandatory in the data argument:**
-Add the key `visitorid` with an appropriate value as Adobe needs this value
 
-### Functional usage
-
-first define the data
-
-```javascript
-var data = {
-  mydata:'myvalue',
-  reportserver:'myserver',
-  reportsuite:'mysuite'
-};
-```
-
-call the function
-
-```javascript
-AdobeRequest(data)
-```
-
-the result would be a fully functional url.
-
-In this approach you would need to specify all the 'settings' in the data itself. Refer to the setting part to see the necessary elements.
-
-### Instance based usage
+_Add the key `visitorid` with an appropriate value as Adobe needs this value, if unspecified the library will generate one__
 
 The preferred way to use the library is to create an instance and reuse this instance to generate all requests.
 This allows you to specify the settings once and set some persistent data or access other methods to generate only querystrings or the main url.
@@ -72,7 +48,7 @@ var data = {
 ```javascript
 request.getUrl(data)
 
-request.getQuerystringUrl(data)
+request.getQS(data)
 
 request.getBaseUrl(data)
 
